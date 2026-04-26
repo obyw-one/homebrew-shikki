@@ -1,0 +1,8 @@
+name: brew audit
+on: [push, pull_request]
+jobs:
+  audit:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew audit --strict --new --formula Formula/shikki.rb || true  # || true while artifacts don't exist yet
